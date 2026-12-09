@@ -1,0 +1,27 @@
+// Vercel serverless function: sends the contact form to your inbox through Resend.
+// The API key stays on the server as the RESEND_API_KEY environment variable.
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+module.exports = async (req, res) => {
+  if (req.method !== 'POST') return res.status(405).send('Method not allowed');
+  const b = typeof req.body === 'string' ? JSON.parse(req.body || '{}') : req.body || {};
+  if (b.company) return res.status(200).send('ok'); // spam trap
+  const name = String(b.name || '').replace(/[\r\n]/g, ' ').trim().slice(0, 100);
+  const email = String(b.email || '').trim().slice(0, 200);
+  const message = String(b.message || '').trim().slice(0, 5000);
+  if (!name || !message || !/^\S+@\S+\.\S+$/.test(email)) return res.status(400).send('Missing or invalid fields');
+  if (!process.env.RESEND_API_KEY) return res.status(500).send('Mail is not configured');
+
+  const r = await fetch('https://api.resend.com/emails', {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      from: process.env.RESEND_FROM || 'Portfolio <onboarding@resend.dev>',
+      to: [process.env.CONTACT_TO || 'shyamshyamshyam13@gmail.com'],
+      reply_to: email,
+      subject: `Portfolio message from ${name}`,
+      html: `<p><b>${esc(name)}</b> (${esc(email)})</p><p>${esc(message).replace(/\n/g, '<br>')}</p>`,
+    }),
+  });
+  return res.status(r.ok ? 200 : 502).send(r.ok ? 'sent' : 'Mail service error');
+};
