@@ -119,6 +119,8 @@ h1 span{display:inline-block;animation:rise .7s cubic-bezier(.2,.8,.2,1) both}
 .ledger .where{color:var(--mute);font-size:15px;margin:2px 0 6px}
 .ledger li ul.pts{padding-left:18px;margin-top:8px}.pts li{display:list-item;border:0;padding:2px 0}
 .awards li{grid-template-columns:110px 1fr}
+.achievement-link{display:inline-flex;align-items:center;gap:6px;color:inherit;text-decoration:none}
+.achievement-link:hover{color:var(--blue)}
 
 /* interests */
 .interests-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:16px}

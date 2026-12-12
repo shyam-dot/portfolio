@@ -255,7 +255,7 @@ function Experience() {
         <div>
           <h3 className="sh">Achievements</h3>
           <ol className="ledger awards">
-            {AWARDS.map(([a, e, w]) => <li key={e}><time>{a}</time><div><h3>{e}</h3><p className="where">{w}</p></div></li>)}
+            {AWARDS.map(([a, e, w, href]) => <li key={e}><time>{a}</time><div><h3>{href ? <a className="achievement-link" href={href} target="_blank" rel="noopener noreferrer">{e}<ArrowUpRightSvg /></a> : e}</h3><p className="where">{w}</p></div></li>)}
           </ol>
         </div>
       </div>
@@ -360,7 +360,6 @@ function Contact() {
         <div className="contact-panel">
           <div className="panel-head">
             <h3>Send a direct message</h3>
-            <span>Replies go straight to your email</span>
           </div>
           <form onSubmit={send}>
             <input name="company" tabIndex="-1" autoComplete="off" aria-hidden="true" className="hp" />

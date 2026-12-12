@@ -30,7 +30,6 @@ export const PROJECTS = [
     ],
     stack: ['React', 'TypeScript', 'FastAPI', 'Python', 'Firebase'],
     gh: GH + 'CreditDNA',
-    demo: 'https://credit-dna-chi.vercel.app',
   },
   {
     id: 'cloud',
@@ -81,23 +80,23 @@ export const PROJECTS = [
     id: 'meet',
     name: 'SmartMeetPoint',
     kind: 'Geospatial, Sep to Oct 2025',
-    tags: ['Geospatial', 'Open-Source APIs'],
-    blurb: 'Takes everyone’s locations, computes the geographic midpoint locally, shows driving, walking, or cycling ETAs via OSRM, and suggests nearby cafés and restaurants with zero backend storage.',
+    tags: ['MapLibre GL JS', 'OpenFreeMap', 'Geoapify'],
+    blurb: 'Uses MapLibre GL JS with OpenFreeMap and OpenMapTiles for the basemap. Geoapify handles place search and real travel times using OpenStreetMap data, all in the browser with no backend or saved locations.',
     flow: [
-      { icon: 'users', title: 'Locations', sub: 'Geocode places via Nominatim' },
-      { icon: 'sliders', title: 'Midpoint', sub: 'Compute geographic center' },
-      { icon: 'target', title: 'OSRM ETAs', sub: 'Drive, walk & cycle travel times', highlight: true },
-      { icon: 'map', title: 'Interactive Map', sub: 'Leaflet map + Overpass venues' },
+      { icon: 'users', title: 'Starting points', sub: 'Address search via Geoapify' },
+      { icon: 'sliders', title: 'Find venues', sub: 'Places near the group midpoint' },
+      { icon: 'target', title: 'Compare routes', sub: 'Geoapify route matrix', highlight: true },
+      { icon: 'map', title: 'Map view', sub: 'MapLibre + OpenFreeMap tiles' },
     ],
     featuresTitle: 'Core Features',
     features: [
       { icon: 'pin', label: 'Optimal Midpoint' },
-      { icon: 'route', label: 'OSRM Travel ETAs' },
+      { icon: 'route', label: 'Geoapify travel times' },
       { icon: 'users', label: 'Multi-User Locations' },
-      { icon: 'map', label: 'Leaflet + Overpass' },
-      { icon: 'shield', label: 'Zero Backend Storage' },
+      { icon: 'map', label: 'OpenFreeMap + OpenMapTiles' },
+      { icon: 'shield', label: 'OpenStreetMap data' },
     ],
-    stack: ['React', 'Leaflet.js', 'JavaScript'],
+    stack: ['React', 'JavaScript', 'MapLibre GL JS', 'Geoapify', 'OpenFreeMap'],
     gh: GH + 'smartmeetpoint',
     demo: 'https://smartmeetpoint.vercel.app',
   },
@@ -195,6 +194,7 @@ export const PROJECTS = [
     ],
     stack: ['Python', 'React', 'Node.js'],
     gh: GH + 'Pdf-Teacher',
+    demo: 'https://pdf-teacher-phi.vercel.app',
   },
   {
     id: 'stock',
@@ -214,7 +214,7 @@ export const PROJECTS = [
 export const SKILLS = {
   Languages: [['Python', 'python'], ['Java', 'java'], ['C', 'c'], ['JavaScript', 'javascript']],
   Databases: [['MySQL', 'mysql'], ['MongoDB', 'mongodb'], ['Firebase', 'firebase']],
-  'Frameworks and tools': [['React', 'react'], ['Node.js', 'nodejs'], ['FastAPI', 'fastapi'], ['Express.js', 'express'], ['Leaflet.js', 'leaflet'], ['Git', 'git'], ['GitHub', 'github']],
+  'Frameworks and tools': [['React', 'react'], ['Node.js', 'nodejs'], ['FastAPI', 'fastapi'], ['Express.js', 'express'], ['MapLibre GL JS', 'maplibre'], ['Git', 'git'], ['GitHub', 'github']],
 };
 
 export const WORK = {
@@ -229,6 +229,8 @@ export const AWARDS = [
   ['2nd place', 'Paper presentation', 'Velammal Institute of Technology'],
   ['Winner', 'Debugging competition', 'Velammal Institute of Technology'],
   ['Winner', 'Chess competition', 'BratzLife Fitness Studio'],
+  ['6★ / 5★', 'HackerRank badges', 'Problem Solving · 6 stars | Java · 5 stars', 'https://www.hackerrank.com/profile/h243115104106'],
+  ['43 solved', 'LeetCode profile', '35 Easy · 8 Medium · 68 submissions in the past year · 6-day maximum streak', 'https://leetcode.com/u/Shyam__13/'],
 ];
 
 export const INTERESTS = [
