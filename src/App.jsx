@@ -99,13 +99,14 @@ function Glyph({ name, size = 20 }) {
 
 const PROJECT_BADGE = {
   creditdna: 'dna',
+  cloud: 'chart',
   lf: 'search',
   meet: 'pin',
   fin: 'card',
   pay: 'qr',
   fraud: 'shield',
-  ple: 'sparkles',
   pdf: 'doc',
+  stock: 'chart',
 };
 
 function InterestIcon({ id }) {
@@ -172,23 +173,23 @@ function Projects() {
             </div>
           </div>
           <p className="pdetail-blurb">{p.blurb}</p>
-          <Flow p={p} />
-          <div className="pfeatures">
-            <h4 className="pdetail-sub">{p.featuresTitle}</h4>
-            <div className="feature-grid">
-              {p.features.map(f => (
-                <div key={f.label} className="feature-pill">
-                  <span className="f-ico"><Glyph name={f.icon} size={16} /></span>
-                  <span>{f.label}</span>
-                </div>
-              ))}
+          {p.flow.length > 0 && <Flow p={p} />}
+          {p.features.length > 0 && (
+            <div className="pfeatures">
+              <h4 className="pdetail-sub">{p.featuresTitle}</h4>
+              <div className="feature-grid">
+                {p.features.map(f => (
+                  <div key={f.label} className="feature-pill">
+                    <span className="f-ico"><Glyph name={f.icon} size={16} /></span>
+                    <span>{f.label}</span>
+                  </div>
+                ))}
+              </div>
             </div>
-          </div>
-          <ul className="chips pstack">
-            {p.stack.map(s => (
-              <li key={s}><Icon slug={STACK_SLUGS[s]} />{s}</li>
-            ))}
-          </ul>
+          )}
+          {p.stack.length > 0 && <ul className="chips pstack">
+            {p.stack.map(s => <li key={s}><Icon slug={STACK_SLUGS[s]} />{s}</li>)}
+          </ul>}
           <div className="row pactions">
             {p.gh && (
               <a className="btn solid" href={p.gh} target="_blank" rel="noopener noreferrer">
@@ -311,7 +312,7 @@ function Contact() {
   };
 
   return (
-    <section id="contact" className="sec dark contact-sec">
+    <section id="contact" className="sec contact-sec">
       <div className="wrapin">
         <div className="contact-info">
           <p className="contact-pill"><i /> Available for software engineering roles &amp; internships</p>
